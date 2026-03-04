@@ -1,0 +1,130 @@
+# ==============================================================
+# LLM Subspace Tester — Configuration
+# TO CHANGE LLM: modify only llm.provider
+# ==============================================================
+
+# ── LLM ────────────────────────────────────────────────────────
+llm:
+  # ↓↓↓ ONLY ONE LINE TO CHANGE TO SWITCH LLM ↓↓↓
+  provider: "qwen"          # "qwen" | "gemini"
+
+  # ── Qwen Config (provider: "qwen") ──────────────────────────
+  # vLLM local  : endpoint: "http://localhost:8000/v1"
+  # Ollama      : 
+  endpoint: "http://localhost:11434/v1"
+  # DashScope   : endpoint: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  # endpoint: "http://localhost:8000/v1"
+  model: "qwen2.5:7b-instruct" #"Qwen/Qwen2.5-7B-Instruct"
+  api_key_env: "QWEN_API_KEY"    # export QWEN_API_KEY=sk-... (or "EMPTY" for local)
+  timeout: 120
+
+  # ── Gemini Config (provider: "gemini") ───────────────────────
+  # model: "gemini-2.5-flash"
+  # api_key_env: "GEMINI_API_KEY"
+
+  # ── Common Parameters ───────────────────────────────────────
+  max_output_tokens: 4096
+  temperature: 0.7
+
+# ── Testing Parameters ─────────────────────────────────────────
+testing:
+  samples_per_subspace: 3 #15
+  max_subspaces: 3 #50
+  similarity_threshold: 0.75
+  max_patch_attempts: 3
+  warm_up_steps: 20
+
+# ── Scene Space ────────────────────────────────────────────
+scene:
+  x_range: [-0.6, 0.6]
+  y_range: [-0.4, 0.4]
+  z_coord: 0.0
+  lumen_range_1: [1000, 15000]
+  lumen_range_2: [1000, 15000]
+  rotation_range: [0, 180]
+  box_type_num: 7
+
+# ── Semantic Constraint Vocabulary ─────────────────────
+constraints:
+  available:
+    - name: "light_intensity_1"
+      description: "Intensity of the main light group (lux)"
+      min: 1000.0
+      max: 15000.0
+    - name: "light_intensity_2"
+      description: "Intensity of the secondary light group (lux)"
+      min: 1000.0
+      max: 15000.0
+    - name: "light_ratio"
+      description: "Ratio light_1 / light_2 (lighting asymmetry)"
+      min: 0.1
+      max: 10.0
+    - name: "box_x_position"
+      description: "X position of the boxes in the testing zone (meters)"
+      min: -0.6
+      max: 0.6
+    - name: "box_y_position"
+      description: "Y position of the boxes in the testing zone (meters)"
+      min: -0.4
+      max: 0.4
+    - name: "box_rotation"
+      description: "Rotation angle of the boxes around the Z axis (degrees)"
+      min: 0.0
+      max: 180.0
+    - name: "num_boxes_active"
+      description: "Number of active boxes in the scene"
+      min: 1.0
+      max: 4.0
+    - name: "box_cluster_density"
+      description: "Box clustering density (0=scattered, 1=clustered)"
+      min: 0.0
+      max: 1.0
+    - name: "rotation_diversity"
+      description: "Angular diversity between boxes (0=similar, 1=random)"
+      min: 0.0
+      max: 1.0
+  subspace_size: [4, 8]
+
+# ── Metrics ──────────────────────────────────────────────────
+metrics:
+  primary:
+    - name: "min_iou"
+      description: "Minimum IoU between detections and ground truth"
+      higher_is_worse: false
+      failure_threshold: 0.95
+    - name: "miss_rate"
+      description: "Fraction of missed boxes"
+      higher_is_worse: true
+      failure_threshold: 0.0
+    - name: "class_error_rate"
+      description: "Fraction of misclassifications"
+      higher_is_worse: true
+      failure_threshold: 0.0
+    - name: "detection_count_error"
+      description: "Absolute error between detection count and ground truth"
+      higher_is_worse: true
+      failure_threshold: 0.0
+  error_signatures:
+    LOW_IOU:
+      metric: "min_iou"
+      threshold: 0.95
+      direction: "below"
+    MISS:
+      metric: "miss_rate"
+      threshold: 0.1
+      direction: "above"
+    CLASS_ERR:
+      metric: "class_error_rate"
+      threshold: 0.0
+      direction: "above"
+    NO_DETECTION:
+      metric: "detection_count_error"
+      threshold: 0.5
+      direction: "above"
+
+# ── Outputs ────────────────────────────────────────────────────
+output:
+  results_dir: "outputs/results"
+  level_a_map_path: "outputs/level_a_map.yaml"
+  subspace_registry_path: "outputs/subspace_registry.json"
+  log_level: "INFO"

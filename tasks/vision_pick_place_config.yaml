@@ -1,0 +1,66 @@
+assets_path: assets/
+
+camera:
+    eye: [-3, 0, 1] # good profile view
+    target: [-0.6039, 0.30, 0.0950]
+    position: [-0.75, 0.3, 4.1]
+    orientation: [180, 90, 0]
+    resolution: [897, 720]
+    frequency: 10
+    save_path: camera_images/
+
+
+illumination:
+    intensity: 500
+
+scene:
+    usd_path: scenes/warehouse_2023_2.usd
+    name: warehouse
+    position: [0, 0, 0.001]
+    orientation: [1, 0, 0, 0]
+    scale: [1, 1, 1]
+
+zone:
+    center_point: [-0.6, 0.37, 0.786]
+    side_size_x: 0.14
+    side_size_y: 0.35
+    height: 0.005
+    init_place_pos: [0.26, 0.814, 0.148]
+
+
+static_objects: # TODO: make sure to remove the robot here
+    - usd_path: robots/kinova_robot.usd
+      name: kinova_robot
+      position: [-0.04, 0.257, 0.639]
+      orientation: [0.707, 0, 0, 0.707]
+      scale: [1, 1, 1]
+
+    - usd_path: common/ur10_mount.usd
+      name: mount
+      position: [-0.042, 0.254, 0.636]
+      orientation: [1, 0, 0, 0]
+      scale: [1.2, 1.2, 1.2]
+
+    - usd_path: common/conveyor.usd
+      name: conveyor
+      position: [-1.11, 1.5, 0.0166]
+      orientation: [1, 0, 0, 0]
+      scale: [0.008, 0.008, 0.01]
+
+    - usd_path: common/palette2.usd
+      name: palette
+      position: [0.5368, 0.37059, 0.017]
+      orientation: [0.707, 0, 0, 0.707]
+      scale: [0.95, 0.95, 0.95]
+
+dynamic_objects:
+    - usd_path: objects/box
+      object_type: box
+      quantity: 3
+      scale: [0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18
+
+
+

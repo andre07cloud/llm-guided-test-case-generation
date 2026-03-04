@@ -1,0 +1,215 @@
+assets_path: assets/
+
+dataset_path: dataset_28_aug/
+
+stat_path: all_stats_28_aug
+
+camera:
+    eye: [-3, 0, 1] # good profile view
+    target: [-0.6039, 0.30, 0.0950]
+    position: [-0.75, 0.3, 4.1]
+    orientation: [180, 90, 0]
+    resolution: [1280, 720]
+    frequency: 10
+    save_path: camera_images/
+
+
+illumination:
+    intensity: 500
+
+scene:
+    usd_path: scenes/warehouse_2023_2.usd
+    name: warehouse
+    position: [0, 0, 0.001]
+    orientation: [1, 0, 0, 0]
+    scale: [1, 1, 1]
+
+zone:
+    center_point: [-0.848855, 0.375345, 0.577]
+    side_size_x: 0.206
+    side_size_y: 0.501
+    init_center_point: [-5.01, 5.135, 0.782]
+    init_side_size_x: 2.6
+    init_side_size_y: 5.2
+    height: 0.005
+    init_place_pos: [0.26, 0.814, 0.148]
+
+
+static_objects: # TODO: make sure to remove the robot here
+    - usd_path: robots/kinova_robot_no_light.usd
+      name: kinova_robot
+      position: [-0.04, 0.40435, 0.6217]
+      orientation: [0.707, 0, 0, 0.707]
+      scale: [1, 1, 1]
+
+    - usd_path: common/ur10_mount.usd
+      name: mount
+      position: [-0.04184, 0.45, 0.636]
+      orientation: [1, 0, 0, 0]
+      scale: [1.2, 1.2, 1.2]
+
+    - usd_path: common/table_paint_chalk.usd
+      name: table
+      position: [-0.85, 0.38, 0.001] #[-1.11, 1.5, 0.0166]
+      orientation: [1, 0, 0, 0]
+      scale: [0.54, 0.498, 0.7]
+
+    - usd_path: common/tape.usd
+      name: tape1
+      position: [-0.906, -0.86323, 0.005] #[-1.11, 1.5, 0.0166]
+      orientation: [ 0.9238795, 0, 0,  0.3826834]
+      scale: [0.9, 1, 1]
+
+    - usd_path: common/tape.usd
+      name: tape2
+      position: [0.38143, 0.34979, 0.005] #[-1.11, 1.5, 0.0166]
+      orientation: [ 0.3826834, 0, 0,  0.9238795]
+      scale: [0.9, 1, 1]
+
+    - usd_path: common/tape.usd
+      name: tape3
+      position: [-2.165578, 0.41441, 0.005] #[-1.11, 1.5, 0.0166]
+      orientation: [0.9238795, 0, 0, 0.3826834]
+      scale: [0.9, 1, 1]
+
+    - usd_path: common/tape.usd
+      name: tape4
+      position: [-0.87382, -0.88872, 0.005] #[-1.11, 1.5, 0.0166]
+      orientation: [0.3826834, 0, 0,  0.924]
+      scale: [0.9, 1, 1]
+
+    - usd_path: common/tape.usd
+      name: tape5
+      position: [-1.97587, -0.15464, 0.005] #[-1.11, 1.5, 0.0166]
+      orientation: [1, 0, 0,  0]
+      scale: [0.9, 1, 1]
+
+    - usd_path: common/tape.usd
+      name: tape6
+      position: [-2.13, 0.5, 0.005] #[-1.11, 1.5, 0.0166]
+      orientation: [1, 0, 0,  0]
+      scale: [0.9, 1, 1]
+
+    - usd_path: sensors/cameras/realsense_camera_pinhole.usd
+      name: realsense_camera
+      position: [-0.74, 0.37, 1.45] #[-1.11, 1.5, 0.0166]
+      orientation: [0.707, 0, 0.707,  0]
+      scale: [1, 1, 1]
+
+
+
+
+#box_sticker_3  [0.005, 0.0036, 0.01], objects/boxes/box_sticker_2 [0.0045, 0.006, 0.0035]
+
+dynamic_objects:
+    - usd_path: objects/boxes_dt/box_10_15_4_white
+      object_type: box_11_15_4_white
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18 
+    - usd_path: objects/boxes_dt/box_13_19_9
+      object_type: box_13_19_9
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18
+    - usd_path: objects/boxes_dt/box_17_20_4
+      object_type: box_17_20_4
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18
+    - usd_path: objects/boxes_dt/box_16_20_6_white_mortar
+      object_type: box_16_20_6_white_mortar
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18
+    - usd_path: objects/boxes_dt/box_17_24_7
+      object_type: box_17_24_7
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18
+
+    # - usd_path: objects/scaled_boxes/box_13_9_5
+    #   object_type: box_13_9_5
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18 
+    # - usd_path: objects/scaled_boxes/box_15_11_7
+    #   object_type: box_15_11_7
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+    # - usd_path: objects/scaled_boxes/box_15_11_4_white
+    #   object_type: box_15_11_4_white
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+    # - usd_path: objects/scaled_boxes/box_22_16_6_white
+    #   object_type: box_22_16_6_white
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+    # - usd_path: objects/scaled_boxes/box_24_17_6
+    #   object_type: box_24_17_6
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+
+    # - usd_path: objects/scaled_boxes/box_15_11_4_white_gray
+    #   object_type: box_15_11_4_white_gray
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18 
+    # - usd_path: objects/scaled_boxes/box_15_11_7_open
+    #   object_type: box_15_11_7_open
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+    # - usd_path: objects/scaled_boxes/box_22_16_6_white_open
+    #   object_type: box_22_16_6_white_open
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+    # - usd_path: objects/scaled_boxes/box_22_16_6_white_red
+    #   object_type: box_22_16_6_white_red
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+    # - usd_path: objects/scaled_boxes/box_24_17_6_cross
+    #   object_type: box_24_17_6_cross
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+
+
+
+

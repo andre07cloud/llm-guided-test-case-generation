@@ -1,0 +1,125 @@
+assets_path: assets/
+
+dataset_path: dataset/
+
+camera:
+    eye: [-3, 0, 1] # good profile view
+    target: [-0.6039, 0.30, 0.0950]
+    position: [-0.75, 0.3, 4.1]
+    orientation: [180, 90, 0]
+    resolution: [897, 720]
+    frequency: 10
+    save_path: camera_images/
+
+
+illumination:
+    intensity: 500
+
+scene:
+    usd_path: scenes/warehouse_2023_2.usd
+    name: warehouse
+    position: [0, 0, 0.001]
+    orientation: [1, 0, 0, 0]
+    scale: [1, 1, 1]
+
+zone:
+    center_point: [-0.65411, 0.23488, 0.782]
+    side_size_x: 0.218
+    side_size_y: 0.608
+    init_center_point: [-5.01, 5.135, 0.782]
+    init_side_size_x: 2.6
+    init_side_size_y: 5.2
+    height: 0.005
+    init_place_pos: [0.26, 0.814, 0.148]
+
+
+static_objects: # TODO: make sure to remove the robot here
+    - usd_path: robots/kinova_robot.usd
+      name: kinova_robot
+      position: [-0.04, 0.257, 0.639]
+      orientation: [0.707, 0, 0, 0.707]
+      scale: [1, 1, 1]
+
+    - usd_path: common/ur10_mount.usd
+      name: mount
+      position: [-0.042, 0.254, 0.636]
+      orientation: [1, 0, 0, 0]
+      scale: [1.2, 1.2, 1.2]
+
+    - usd_path: common/conveyor.usd
+      name: conveyor
+      position: [-0.902, 0.913, 0.0166] #[-1.11, 1.5, 0.0166]
+      orientation: [1, 0, 0, 0]
+      scale: [0.005, 0.006, 0.01]
+
+    - usd_path: common/palette2.usd
+      name: palette
+      position: [0.5368, 0.37059, 0.017]
+      orientation: [0.707, 0, 0, 0.707]
+      scale: [0.95, 0.95, 0.95]
+
+
+#box_sticker_3  [0.005, 0.0036, 0.01], objects/boxes/box_sticker_2 [0.0045, 0.006, 0.0035]
+
+dynamic_objects:
+    - usd_path: objects/box
+      object_type: box
+      quantity: 5
+      scale: [0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18 
+    - usd_path: objects/boxes/sm_box
+      object_type: box1
+      quantity: 5
+      scale: [0.5, 0.5, 0.5] #[0.008, 0.012, 0.015]
+      colors: "None"
+      width: 0.3
+      height: 0.3
+    - usd_path: objects/boxes/box_open
+      object_type: box2
+      quantity: 5
+      scale: [0.4, 0.45, 0.3]
+      colors: "None"
+      width: 0.3
+      height: 0.3
+    # - usd_path: objects/boxes/box_open
+    #   object_type: box3
+    #   quantity: 1
+    #   scale: [0.4, 0.45, 0.3]
+    #   colors: "None"
+    #   width: 0.3
+    #   height: 0.3
+    # - usd_path: objects/boxes/box_plastic
+    #   object_type: box3
+    #   quantity: 1
+    #   scale: [15, 30, 15]
+    #   colors: "None"
+    #   width: 0.26
+    #   height: 0.26
+    # - usd_path: objects/boxes/box_sticker_2
+    #   object_type: box4
+    #   quantity: 1
+    #   scale: [0.0045, 0.006, 0.0035]
+    #   colors: "None"
+    #   width: 0.26
+    #   height: 0.26
+   # - usd_path: objects/boxes/box_sticker_1
+   #   object_type: box5
+   #   quantity: 1
+   #   scale: [0.008, 0.0076, 0.01]
+   #   colors: "None"
+   #   width: 0.26
+   #   height: 0.26
+    # - usd_path: objects/boxes/box_sticker_6
+    #   object_type: box2
+    #   quantity: 1
+    #   scale: [0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.26
+    #   height: 0.26
+  
+
+
+
+

@@ -1,0 +1,213 @@
+assets_path: assets/
+
+dataset_path: all_stats_14_nov_uc2_ga_100_50_original/
+   
+stat_path: all_stats_14_nov_uc2_ga_100_50_original/
+
+camera:
+    eye: [-3, 0, 1] # good profile view
+    target: [-0.6039, 0.30, 0.0950]
+    position: [-0.75, 0.3, 4.1]
+    orientation: [180, 90, 0]
+    resolution: [1280, 720]
+    frequency: 10
+    save_path: camera_images/
+
+
+illumination:
+    intensity: 500
+
+scene:
+    usd_path: scenes/sycodal_room_05_sept.usd
+    name: room
+    position: [0, 0, 1.388]
+    orientation: [0.65328, 0.65328, 0.2706, 0.2706]
+    scale: [1, 1, 1]
+
+zone:
+    center_point: [-0.141, 1.5295, 0.55]
+    side_size_x: 0.6
+    side_size_y: 0.3
+    init_center_point: [-5.01, 5.135, 0.782]
+    init_side_size_x: 2.6
+    init_side_size_y: 5.2
+    height: 0.005
+    init_place_pos: [0.26, 0.814, 0.148]
+
+
+static_objects: # TODO: make sure to remove the robot here
+    - usd_path: robots/kinova_robot_no_light.usd
+      name: kinova_robot
+      position: [5, 0.40435, 0.6217]
+      orientation: [0.707, 0, 0, 0.707]
+      scale: [1, 1, 1]
+
+    - usd_path: common/ur10_mount.usd
+      name: mount
+      position: [5, 0.45, 0.636]
+      orientation: [1, 0, 0, 0]
+      scale: [1.2, 1.2, 1.2]
+
+    - usd_path: objects/table_sycodal.usd
+      name: table
+      position: [-0.141, 1.529, -0.005] #[-1.11, 1.5, 0.0166]
+      orientation: [0.70711, 0.70711, 0, 0]
+      scale: [1, 1, 1]
+
+
+    - usd_path: sensors/cameras/realsense_camera_pinhole.usd
+      name: realsense_camera
+      position: [-0.13, 1.65, 1.45] #[-1.11, 1.5, 0.0166]
+      orientation: [0.5, -0.5, 0.5, 0.5]
+      scale: [1, 1, 1]
+
+#box_sticker_3  [0.005, 0.0036, 0.01], objects/boxes/box_sticker_2 [0.0045, 0.006, 0.0035]
+
+dynamic_objects:
+    - usd_path: objects/3d_scanned/cardbox_big_1
+      object_type: cardbox_big1
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18 
+    - usd_path: objects/3d_scanned/cardbox_big_2
+      object_type: cardbox_big2
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18 
+    - usd_path: objects/3d_scanned/cardbox_big_3
+      object_type: cardbox_big3
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18 
+
+    - usd_path: objects/3d_scanned/brown_open
+      object_type: brown_open
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18 
+    - usd_path: objects/3d_scanned/hat_orange
+      object_type: hat_orange
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18 
+    - usd_path: objects/3d_scanned/hat_white
+      object_type: hat_white
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18 
+    - usd_path: objects/3d_scanned/tool
+      object_type: tool
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18 
+    - usd_path: objects/3d_scanned/white_open
+      object_type: white_open
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18 
+    - usd_path: objects/3d_scanned/tape_yellow
+      object_type: tape_yellow
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18 
+    - usd_path: objects/3d_scanned/tape_green
+      object_type: tape_green
+      quantity: 1
+      scale: "None" #[0.0045, 0.0045, 0.0045]
+      colors: "None"
+      width: 0.21
+      height: 0.18
+
+    # - usd_path: objects/scaled_boxes/box_13_9_5
+    #   object_type: box_13_9_5
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18 
+    # - usd_path: objects/scaled_boxes/box_15_11_7
+    #   object_type: box_15_11_7
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+    # - usd_path: objects/scaled_boxes/box_15_11_4_white
+    #   object_type: box_15_11_4_white
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+    # - usd_path: objects/scaled_boxes/box_22_16_6_white
+    #   object_type: box_22_16_6_white
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+    # - usd_path: objects/scaled_boxes/box_24_17_6
+    #   object_type: box_24_17_6
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+
+    # - usd_path: objects/scaled_boxes/box_15_11_4_white_gray
+    #   object_type: box_15_11_4_white_gray
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18 
+    # - usd_path: objects/scaled_boxes/box_15_11_7_open
+    #   object_type: box_15_11_7_open
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+    # - usd_path: objects/scaled_boxes/box_22_16_6_white_open
+    #   object_type: box_22_16_6_white_open
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+    # - usd_path: objects/scaled_boxes/box_22_16_6_white_red
+    #   object_type: box_22_16_6_white_red
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+    # - usd_path: objects/scaled_boxes/box_24_17_6_cross
+    #   object_type: box_24_17_6_cross
+    #   quantity: 1
+    #   scale: "None" #[0.0045, 0.0045, 0.0045]
+    #   colors: "None"
+    #   width: 0.21
+    #   height: 0.18
+
+
+
+
